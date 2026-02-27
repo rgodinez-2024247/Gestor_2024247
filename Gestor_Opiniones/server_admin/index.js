@@ -4,6 +4,7 @@ import helmet from "helmet"
 import morgan from "morgan"
 
 import publicationsRoutes from "./src/publications/publications.routes.js"
+import commentRoutes from "./src/comments/comment.routes.js"
 
 import mongoose from "mongoose"
 
@@ -20,6 +21,7 @@ app.use(helmet())
 app.use(morgan("dev"))
 
 app.use("/gestor_opiniones/v1/publications", publicationsRoutes)
+app.use("/gestor_opiniones/v1/comments", commentRoutes)
 
 const PORT = 3021
 
