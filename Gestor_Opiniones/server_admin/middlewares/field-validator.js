@@ -1,6 +1,7 @@
 import { body, param } from "express-validator"
 import { checkValidators } from "./check-validators.js"
 
+
 // Validaciones para crear publicación
 export const validateCreatePost = [
   body("titulo")
@@ -71,3 +72,28 @@ export const validateGetPostById = [
     .withMessage("El ID debe ser un ObjectId válido"),
   checkValidators,
 ]
+
+export const validateCreateComment = [
+    body("texto", "El texto del comentario es obligatorio").not().isEmpty(),
+    body("autor", "El autor es obligatorio").not().isEmpty(),
+    body("publicacion", "No es un ID válido de MongoDB").isMongoId(),
+    checkValidators
+];
+
+export const validateGetCommentsByPost = [
+    param("publicacionId", "No es un ID válido de MongoDB").isMongoId(),
+    checkValidators
+];
+
+export const validateUpdateComment = [
+    param("id", "No es un ID válido de MongoDB").isMongoId(),
+    body("texto", "El texto del comentario es obligatorio").not().isEmpty(),
+    body("autor", "El autor es obligatorio para validar permisos").not().isEmpty(),
+    checkValidators
+];
+
+export const validateDeleteComment = [
+    param("id", "No es un ID válido de MongoDB").isMongoId(),
+    body("autor", "El autor es obligatorio para validar permisos").not().isEmpty(),
+    checkValidators
+];

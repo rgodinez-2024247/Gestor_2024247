@@ -9,10 +9,7 @@ import { corsOptions } from './cors.configuration.js';
 import { helmetOptions } from './helmet.configuration.js';
 import { requestLimit } from './rateLimit.configuration.js';
 import { errorHandler } from '../middlewares/handle-errors.js';
-import fieldRoutes from '../src/fields/field.routes.js';
-import teamRoutes from '../src/teams/team.routes.js';
-import tournamentRoutes from '../src/tournaments/tournaments.routes.js';
-import reservationRoutes from '../src/reservations/reservation.routes.js';
+import commentRoutes from '../src/comments/comment.routes.js'; // Importa tus rutas de comentarios
 
 const BASE_PATH = '/gestor_opiniones/v1';
 
@@ -26,10 +23,7 @@ const middlewares = (app) => {
 };
 
 const routes = (app) => {
-    app.use(`${BASE_PATH}/fields`, fieldRoutes);
-    app.use(`${BASE_PATH}/teams`, teamRoutes);
-    app.use(`${BASE_PATH}/tournaments`, tournamentRoutes);
-    app.use(`${BASE_PATH}/reservations`, reservationRoutes);
+    app.use(`${BASE_PATH}/comments`, commentRoutes); // Usa las rutas de comentarios
     app.get(`${BASE_PATH}/health`, (req, res) =>{
         res.status(200).json({
             status: 'healthy',
